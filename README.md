@@ -10,7 +10,7 @@
 | Asignatura | Fundamentos de Ingeniería de Software (SCC-1007) |
 | Institución | TecNM · Ingeniería en Sistemas Computacionales |
 | Tecnologías | Google Forms, Apps Script (JavaScript), Google Sheets y MailApp |
-| Video de funcionamiento | Se incorporará la liga de la demostración al grabarla |
+| Video de funcionamiento | [Ver video de demostración](https://drive.google.com/file/d/16OK23Dw4TRzfSRXoDVtnCR3KVGCa_hs8/view?usp=sharing) |
 
 ## Proceso automatizado
 

@@ -63,3 +63,7 @@ La recepción se comprobó en modo PRUEBA; no equivale a entrega en diez cuentas
 [Tigres](evidencias/mensaje-tigres.png) · [Leones](evidencias/mensaje-leones.png) · [Aguilas](evidencias/mensaje-aguilas.png) · [Lobos](evidencias/mensaje-lobos.png) · [Pumas](evidencias/mensaje-pumas.png) · [Toros](evidencias/mensaje-toros.png) · [Panteras](evidencias/mensaje-panteras.png) · [Jaguares](evidencias/mensaje-jaguares.png) · [Condores](evidencias/mensaje-condores.png) · [Halcones](evidencias/correo-halcones.png) · [Organizador](evidencias/correo-organizador.png)
 
 La concurrencia se comprobó con el partido P027; las dos ejecuciones completadas duraron 13.449 y 8.302 segundos. Estos tiempos son del servidor y no sustituyen las mediciones comparativas de M7.
+
+## Video de demostración
+
+[Ver video de funcionamiento de LIGA 360 en Google Drive](https://drive.google.com/file/d/16OK23Dw4TRzfSRXoDVtnCR3KVGCa_hs8/view?usp=sharing).
