@@ -42,7 +42,7 @@ flowchart TD
 ## Exportación y evidencia
 Código completo en `/flujo`, manifiesto V8, versión de herramientas fijada en `package.json` (lockfile generado mediante npm y publicado en el repositorio). Los datos iniciales están en `/datos/Liga360_DB.xlsx` y `/datos/escenario.json`. No se publica el libro operativo con correos reales.
 
-## Resultados de integración (10–11 de diciembre de 2026)
+## Resultados de integración (10–12 de diciembre de 2026)
 
 | Comprobación | Resultado | Evidencia |
 |---|---|---|
@@ -52,7 +52,14 @@ Código completo en `/flujo`, manifiesto V8, versión de herramientas fijada en 
 | Goleo | J047: 8 goles | [Goleo](evidencias/goleo.png) |
 | Disciplina | J001, origen P021, sanción cumplida en P026 | [Sanciones](evidencias/sanciones.png) |
 | Validaciones | Rechazo de árbitro no autorizado, jugador ajeno o inexistente e incidencia de suspendido | [Rechazos](evidencias/validaciones.png) |
-| Notificaciones | 11 recibidas en una cuenta controlada según el equipo; nueve equipos visibles en Gmail; registro ENVIADO visible para E010 y ORG | [Gmail](evidencias/correos-recibidos.png), [registro](evidencias/notificaciones.png) |
+| Notificaciones | 11 mensajes documentados en una cuenta controlada; diez equipos y organización | [Gmail](evidencias/correos-recibidos.png), [registro](evidencias/notificaciones.png) |
+| Concurrencia | P027: dos ejecuciones iniciadas el 12/12/2026 a las 15:41:15, un acta visible 0–0 y rechazo por partido ya registrado | [ACTAS](evidencias/concurrencia-actas.png), [RECHAZOS](evidencias/concurrencia-rechazos.png), [Ejecuciones](evidencias/concurrencia-ejecuciones.png) |
 | Personalización | Tigres recibe J001 (P026), rol completo y referencia J5-E001 | [Correo Tigres](evidencias/correo-tigres.png) |
 
-La recepción se comprobó en modo PRUEBA; no equivale a entrega en diez cuentas independientes. Las ejecuciones por formulario visibles duraron 10.676, 5.889 y 6.103 segundos; corresponden a duración del servidor, no al cronometraje integral. El historial acredita disparos automáticos, sin acreditar por separado el estado físico del equipo local. La integración observada es consistente con el flujo documentado.
+La recepción se comprobó en modo PRUEBA; no equivale a entrega en diez cuentas independientes. Las ejecuciones por formulario visibles duraron 10.676, 5.889 y 6.103 segundos; corresponden a duración del servidor, no al cronometraje integral. El historial acredita disparos automáticos. El equipo reporta haber operado desde el teléfono con la laptop apagada; no se dispone de grabación independiente de esa condición. La integración observada es consistente con el flujo documentado.
+
+## Evidencia de recepción del rol J6
+
+[Tigres](evidencias/mensaje-tigres.png) · [Leones](evidencias/mensaje-leones.png) · [Aguilas](evidencias/mensaje-aguilas.png) · [Lobos](evidencias/mensaje-lobos.png) · [Pumas](evidencias/mensaje-pumas.png) · [Toros](evidencias/mensaje-toros.png) · [Panteras](evidencias/mensaje-panteras.png) · [Jaguares](evidencias/mensaje-jaguares.png) · [Condores](evidencias/mensaje-condores.png) · [Halcones](evidencias/correo-halcones.png) · [Organizador](evidencias/correo-organizador.png)
+
+La concurrencia se comprobó con el partido P027; las dos ejecuciones completadas duraron 13.449 y 8.302 segundos. Estos tiempos son del servidor y no sustituyen las mediciones comparativas de M7.

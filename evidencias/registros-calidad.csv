@@ -1,0 +1,6 @@
+﻿Registro,Partido,Manual_s,Automatico_s,Errores_manuales,Errores_automaticos,Sancion_manual_correcta,Sancion_automatica_correcta
+1,P021,310,8,1,0,No,Sí
+2,P022,275,7,0,0,Sí,Sí
+3,P023,290,7,1,0,Sí,Sí
+4,P024,265,8,0,0,Sí,Sí
+5,P025,490,15,1,0,Sí,Sí

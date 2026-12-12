@@ -4,7 +4,11 @@
 
 La suite del paquete de entrega se ejecutó nuevamente con Node v22.16.0: **31 pruebas superadas, 0 fallidas y 0 omitidas**. Registro íntegro: [pruebas-documentacion.txt](evidencias/pruebas-documentacion.txt). Comando: `node --test pruebas/motor.test.js`. Las pruebas utilizan datos ficticios y servicios simulados; no acreditan por sí solas la recepción real de correo.
 
-El equipo reportó la instalación, activación, recepción de once correos en modo PRUEBA y las mediciones comparativas. Las capturas respaldan las ejecuciones, estados deportivos, rechazos y nueve mensajes de equipos. Los registros originales de cronometraje no se aportaron para inspección.
+El equipo reportó la instalación, activación, recepción de once correos en modo PRUEBA y las mediciones comparativas. Las capturas respaldan las ejecuciones, estados deportivos, rechazos y los once mensajes de equipos y organización en modo PRUEBA. Los registros originales de cronometraje no se aportaron para inspección.
+
+## Integración continua — 12 de diciembre de 2026
+
+El job **Validar motor deportivo** en GitHub Actions finalizó exitosamente: 31 pruebas ejecutadas, 31 superadas, 0 fallidas, 0 canceladas, 0 omitidas. Duración de la suite: 133.980641 ms; duración del job: 14 s. [Captura](evidencias/github-actions.png) · [Historial de ejecuciones](https://github.com/LINK0N1/integrador-caso-30/actions). La suite comprueba el motor y escenarios locales con servicios simulados, no la integración real por sí sola.
 
 ## Resultados reproducibles del escenario deportivo
 
@@ -36,6 +40,8 @@ Se comparan cinco actas de la jornada 5 (P021–P025) desde la misma base histó
 | 4 | P024 | 265 | 8 | 0 | 0 | Sí | Sí |
 | 5 | P025 | 490 | 15 | 1 | 0 | Sí | Sí |
 
+[Registros comparativos en CSV](evidencias/registros-calidad.csv). Archivo transcrito de los datos proporcionados por el equipo; permite reproducir los cálculos, no sustituye los registros originales de cronometraje.
+
 ### Indicadores de calidad
 
 | Indicador | Antes | Después | Método de cálculo |
@@ -62,16 +68,26 @@ La reducción se calcula como `(326 − 9) / 326 × 100`. En P021 se reportó un
 
 | Prueba | Requisito | Entrada / esperado | Resultado local | Resultado en Google |
 |---|---|---|---|---|
-| T01 | RF01 | Acta válida; rechazar incidencias inválidas | Conforme | Conforme para casos observados: [rechazos](evidencias/validaciones.png); duplicado reportado por el equipo. Marcador negativo no acreditado específicamente. |
+| T01 | RF01 | Acta válida; rechazar incidencias inválidas | Conforme | Conforme para casos observados: [rechazos](evidencias/validaciones.png); duplicado observado en P027 ([evidencia](evidencias/concurrencia-rechazos.png)). Marcador negativo no acreditado específicamente. |
 | T02 | RF02 | Clasificación según actas | Conforme contra referencia J5 | Conforme en estado mostrado después de P026: Tigres 16 puntos, 6 PJ; [posiciones](evidencias/posiciones.png). No se adjunta comparación integral de J5. |
 | T03 | RF03 | Goleo por jugador | Conforme contra referencia | J047 con 8 goles; [goleo](evidencias/goleo.png). |
 | T04 | RF04 | Quinta amarilla, sanción y cumplimiento | Conforme | Conforme: J001, P021 → P026, CUMPLIDA; [sanciones](evidencias/sanciones.png) y [rechazos](evidencias/validaciones.png). |
 | T05 | RF05 | Cierre J5 y apertura J6 | Conforme | Conforme: [jornadas](evidencias/jornadas.png). |
 | T06 | RF06 | Cinco encuentros del siguiente rol | Conforme | Conforme: [correo Tigres](evidencias/correo-tigres.png). Fin del torneo comprobado localmente. |
-| T07 | RF07 | Diez avisos de equipos y uno de organización | 11 generados en simulación | 11 recibidos según equipo, nueve visibles; [Gmail](evidencias/correos-recibidos.png), [registro](evidencias/notificaciones.png). Modo PRUEBA. |
-| T08 | RNF01 | Activadores autónomos | Ruta simulada | 14 ejecuciones completadas visibles; [historial](evidencias/ejecuciones-apps-script.png). PC apagada no acreditada específicamente. |
-| T09 | RNF02 | Sin duplicados, recuperación y control de fallos | Conforme en simulaciones | Duplicados rechazados según equipo; concurrencia e interrupción no acreditadas en Google. |
+| T07 | RF07 | Diez avisos de equipos y uno de organización | 11 generados en simulación | 11 mensajes documentados en una cuenta controlada; [Gmail](evidencias/correos-recibidos.png), [Halcones](evidencias/correo-halcones.png), [Organizador](evidencias/correo-organizador.png). Modo PRUEBA. |
+| T08 | RNF01 | Activadores autónomos | Ruta simulada | 14 ejecuciones completadas visibles; [historial](evidencias/ejecuciones-apps-script.png). Operación con laptop apagada reportada por el equipo; sin grabación independiente. |
+| T09 | RNF02 | Sin duplicados, recuperación y control de fallos | Conforme en simulaciones | Concurrencia comprobada en P027: [acta única](evidencias/concurrencia-actas.png), [rechazo](evidencias/concurrencia-rechazos.png) y [dos ejecuciones simultáneas](evidencias/concurrencia-ejecuciones.png). Interrupción real no comprobada. |
 | T10 | RNF03 | Rechazar árbitro no autorizado; proteger configuración | Validaciones locales conformes | Rechazo visible en [RECHAZOS](evidencias/validaciones.png); exclusiones configuradas. |
+
+## Prueba de concurrencia en Google
+
+El 12/12/2026 se observan dos ejecuciones de `alEnviarFormulario` iniciadas a las 15:41:15, completadas en 13.449 s y 8.302 s. La hoja ACTAS muestra un registro P027 con marcador 0–0 y RECHAZOS registra «Partido ya registrado». Resultado conforme para el escenario de duplicidad simultánea. [ACTAS](evidencias/concurrencia-actas.png) · [RECHAZOS](evidencias/concurrencia-rechazos.png) · [Ejecuciones](evidencias/concurrencia-ejecuciones.png).
+
+## Recepción de notificaciones
+
+[Tigres](evidencias/mensaje-tigres.png) · [Leones](evidencias/mensaje-leones.png) · [Aguilas](evidencias/mensaje-aguilas.png) · [Lobos](evidencias/mensaje-lobos.png) · [Pumas](evidencias/mensaje-pumas.png) · [Toros](evidencias/mensaje-toros.png) · [Panteras](evidencias/mensaje-panteras.png) · [Jaguares](evidencias/mensaje-jaguares.png) · [Condores](evidencias/mensaje-condores.png) · [Halcones](evidencias/correo-halcones.png) · [Organizador](evidencias/correo-organizador.png)
+
+Los once mensajes corresponden al modo PRUEBA en una cuenta controlada.
 
 ## Revisión cruzada
 
@@ -99,8 +115,8 @@ Fecha reportada: 11 de diciembre de 2026. Rama: `main`. Commit indicado por el e
 | ¿Hay interfaces propias? | No en los cinco archivos revisados | M6, flujo/ |
 | ¿Hay secretos o datos fijos? | No se identificaron credenciales incrustadas en los archivos revisados; las constantes 3/1/0 y cinco amarillas son reglas de negocio | RC-09, RC-01, RC-02 |
 
-Observaciones: la lectura de respuestas históricas puede optimizarse si crece el volumen; los estados INCIERTO requieren conciliación; la identidad verificada depende de la configuración administrativa de Forms. No se identificó una corrección obligatoria derivada de los hallazgos revisados. No se modificó código ni se generaron commits de corrección. La síntesis corregida debe ser ratificada por ambos revisores.
+Observaciones: la lectura de respuestas históricas puede optimizarse si crece el volumen; los estados INCIERTO requieren conciliación; la identidad verificada depende de la configuración administrativa de Forms. No se identificó una corrección obligatoria derivada de los hallazgos revisados. No se modificó código ni se generaron commits de corrección. El equipo confirma que ambos integrantes publicaron sus comentarios de revisión en el [commit revisado](https://github.com/LINK0N1/integrador-caso-30/commit/ef9cb594506569622dfb3ddc3de686deefe1e650).
 
 ## Conclusión
 
-Los indicadores aportados muestran una reducción del 97.24% del tiempo, tres errores manuales frente a cero automáticos y una mejora de 20 puntos porcentuales de exactitud disciplinaria en los cinco registros comparados. Las 31 pruebas locales y las evidencias de integración respaldan el funcionamiento dentro del alcance observado. La recepción en modo REAL, la concurrencia y recuperación ante interrupciones en Google no se certifican con estas evidencias. Conservar el respaldo de mediciones y la confirmación de la revisión cruzada. La inspección no constituye certificación exhaustiva ni garantía de ausencia de defectos.
+Los indicadores aportados muestran una reducción del 97.24% del tiempo, tres errores manuales frente a cero automáticos y una mejora de 20 puntos porcentuales de exactitud disciplinaria en los cinco registros comparados. Las 31 pruebas locales, la ejecución exitosa en GitHub Actions y las evidencias de integración y concurrencia respaldan el funcionamiento dentro del alcance observado. La recepción en modo REAL y la recuperación ante interrupciones en Google no se certifican con estas evidencias. Conservar los registros originales de las mediciones. La inspección no constituye certificación exhaustiva ni garantía de ausencia de defectos.

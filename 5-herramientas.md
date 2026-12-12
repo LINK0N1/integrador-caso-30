@@ -32,6 +32,7 @@ Justificación: todas pueden implementar cinco amarillas y ejecutar en nube. App
 | clasp | Librería (paquete npm; técnicamente herramienta CLI, no librería de negocio) | @google/clasp 3.4.0 fijado en package.json; confirmado en PowerShell mediante `npx.cmd clasp --version` ([captura](evidencias/version-clasp.png)) | Sincronización oficial | Copiar/pegar manualmente |
 | npm | Servicio o API (herramienta CLI del entorno, no runtime productivo) | 11.13.0 reportada en terminal del equipo | Instalar clasp y resolver lockfile | Instalación manual sin registro |
 | Git / GitHub | Servicio o API (Git es herramienta de control de versiones, GitHub es servicio) | Git 2.55.0.windows.5 reportado en terminal; GitHub servicio administrado | Commits, issues, hitos y sprints | Entregar archivos sueltos |
+| GitHub Actions | Servicio o API | Servicio administrado; ejecución del 12/12/2026 | Integración continua: ejecutar pruebas del código publicado, no el flujo deportivo | Ejecución exclusivamente local |
 | JSON | Formato de datos | RFC 8259; manifiesto y fixtures | Configuración y datos de prueba | Configuración dispersa |
 | XLSX | Formato de datos | Office Open XML | Base de datos inicial ficticia | Captura manual de todo el padrón |
 | Markdown | Formato de datos | GitHub Flavored Markdown | Documentación | Documento largo fuera del repositorio |
@@ -50,3 +51,7 @@ Justificación: todas pueden implementar cinco amarillas y ejecutar en nube. App
 Un solo lenguaje para el proyecto; archivos por responsabilidad; funciones compartidas; sin HTML, APK ni EXE. No se publican credenciales ni correos reales. Usar `clasp push` para instalar la revisión, `clasp pull` para verificar exportación y `git diff` para comprobar cambios. Los activadores ejecutan el proyecto guardado; no se necesita despliegue como aplicación web. La evidencia de versión y ejecución se encuentra en M7.
 
 Referencias técnicas: https://github.com/google/clasp ; https://developers.google.com/apps-script/guides/triggers/installable ; https://developers.google.com/apps-script/reference/forms/form ; https://developers.google.com/apps-script/reference/mail/mail-app ; https://developers.google.com/apps-script/guides/services/quotas .
+
+## Integración continua
+
+El equipo incorporó `.github/workflows/pruebas.yml` para ejecutar `npm test` en GitHub Actions. El job **Validar motor deportivo** completó las 31 pruebas sin fallos ni omisiones el 12 de diciembre de 2026. [Evidencia](evidencias/github-actions.png) · [Historial de Actions](https://github.com/LINK0N1/integrador-caso-30/actions). El workflow verifica el código del repositorio; los activadores de Apps Script siguen siendo responsables de la operación deportiva.
